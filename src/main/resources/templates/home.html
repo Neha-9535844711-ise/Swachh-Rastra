@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Swachh Rashtra - Cleaner Bengaluru</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f5;
+        }
+
+
+        /* NAVBAR */
+
+        .home-navbar {
+            background: #1b5e20;
+            padding: 14px 0;
+        }
+
+        .home-navbar .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .home-navbar .nav-link {
+            color: white !important;
+            margin-left: 15px;
+        }
+
+
+        /* HERO */
+
+        .hero-section {
+            min-height: 650px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 40, 10, 0.55),
+                    rgba(0, 40, 10, 0.55)
+                ),
+                url('/images/bengaluru-development.jpg.png');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            color: white;
+        }
+
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+
+        .btn-green {
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .btn-green:hover {
+            background-color: #1b5e20;
+            color: white;
+        }
+
+
+        .btn-white {
+            background-color: white;
+            color: #1b5e20;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+
+        .btn-white:hover {
+            background-color: #eeeeee;
+            color: #1b5e20;
+        }
+
+
+        /* INTRO */
+
+        .intro-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #1b5e20;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 750px;
+            margin: auto;
+            color: #666;
+            line-height: 1.7;
+        }
+
+
+        /* FEATURE CARDS */
+
+        .feature-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .feature-card-body {
+            padding: 25px;
+        }
+
+        .feature-card h4 {
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+
+        /* BENGALURU SECTION */
+
+        .bengaluru-section {
+            padding: 80px 0;
+            background: #e8f5e9;
+        }
+
+        .bengaluru-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .bengaluru-text h2 {
+            color: #1b5e20;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .bengaluru-text p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            padding: 80px 0;
+        }
+
+        .step-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #1b5e20;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+            font-weight: bold;
+
+            margin: 0 auto 20px;
+        }
+
+        .step-box h4 {
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+
+        /* CTA */
+
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(27, 94, 32, 0.88),
+                    rgba(27, 94, 32, 0.88)
+                ),
+                url('/images/clean-bengaluru.jpg.png');
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin: 20px auto;
+            max-width: 700px;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #123d16;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-section {
+                min-height: 600px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg home-navbar">
+
+    <div class="container">
+
+        <a class="navbar-brand text-white"
+           th:href="@{/}">
+
+            🌿 Swachh Rashtra
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#homeNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="homeNav">
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#about">
+
+                        About
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#features">
+
+                        Features
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#how">
+
+                        How It Works
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/login}">
+
+                        Login
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       th:href="@{/register}">
+
+                        Register
+
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Building a Cleaner,
+                Greener Bengaluru
+
+            </h1>
+
+
+            <p>
+
+                Swachh Rashtra connects citizens and waste-management
+                authorities to report garbage problems, track complaints,
+                monitor collection vehicles and work towards cleaner
+                localities.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a th:href="@{/register}"
+                   class="btn-green">
+
+                    Get Started
+
+                </a>
+
+
+                <a th:href="@{/login}"
+                   class="btn-white">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="intro-section"
+         id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            A Digital Step Towards a Cleaner City
+
+        </h2>
+
+
+        <p class="section-description">
+
+            Bengaluru is continuously developing and expanding.
+            As cities grow, keeping public spaces clean and managing
+            waste efficiently becomes increasingly important.
+            Swachh Rashtra provides a digital platform where citizens
+            can report garbage issues and authorities can monitor,
+            manage and respond to those reports.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="container pb-5"
+         id="features">
+
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">
+
+            What Swachh Rashtra Provides
+
+        </h2>
+
+
+        <p class="section-description">
+
+            A simple digital system connecting citizens,
+            reports and waste-management operations.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="row g-4">
+
+
+        <!-- REPORT -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <img src="/images/garbage-report.jpg.png"
+                     alt="Garbage reporting">
+
+
+                <div class="feature-card-body">
+
+                    <h4>
+
+                        🗑️ Report Garbage
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Citizens can report garbage accumulation
+                        in their locality and provide details
+                        about the problem.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VEHICLE -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <img src="/images/waste-collection.jpg.png"
+                     alt="Waste collection vehicle">
+
+
+                <div class="feature-card-body">
+
+                    <h4>
+
+                        🚛 Vehicle Tracking
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Monitor garbage collection vehicle
+                        activity and view collection information
+                        for different localities.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ADMINISTRATION -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <img src="/images/bengaluru-city.jpg.png"
+                     alt="Bengaluru city development">
+
+
+                <div class="feature-card-body">
+
+                    <h4>
+
+                        📊 Administration
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Administrators can monitor complaints,
+                        view analytics and manage waste-collection
+                        operations.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= BENGALURU ================= -->
+
+<section class="bengaluru-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+
+            <div class="col-md-6">
+
+                <img src="/images/bengaluru-development-2.jpg.png"
+                     class="bengaluru-image"
+                     alt="Bengaluru development">
+
+            </div>
+
+
+            <div class="col-md-6 bengaluru-text">
+
+                <h2>
+
+                    Supporting Bengaluru's Growing Communities
+
+                </h2>
+
+
+                <p>
+
+                    From rapidly developing urban areas to established
+                    residential communities, effective waste management
+                    is an important part of maintaining a healthy and
+                    comfortable city environment.
+
+                </p>
+
+
+                <p>
+
+                    Swachh Rashtra creates a common digital platform
+                    where citizens can communicate local waste problems
+                    and administrators can organize the response.
+
+                </p>
+
+
+                <a th:href="@{/register}"
+                   class="btn-green">
+
+                    Join Swachh Rashtra
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-section"
+         id="how">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+
+                How It Works
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Three simple steps to connect a problem with a response.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="row">
+
+
+            <!-- STEP 1 -->
+
+            <div class="col-md-4">
+
+                <div class="step-box">
+
+                    <div class="step-number">
+
+                        1
+
+                    </div>
+
+
+                    <h4>
+
+                        Report
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        A citizen reports a garbage problem
+                        from their locality.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STEP 2 -->
+
+            <div class="col-md-4">
+
+                <div class="step-box">
+
+                    <div class="step-number">
+
+                        2
+
+                    </div>
+
+
+                    <h4>
+
+                        Track
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        The report can be monitored as it
+                        moves through the management process.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STEP 3 -->
+
+            <div class="col-md-4">
+
+                <div class="step-box">
+
+                    <div class="step-number">
+
+                        3
+
+                    </div>
+
+
+                    <h4>
+
+                        Resolve
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Administrators manage the reported
+                        issue and coordinate the response.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+
+    <h2>
+
+        Be Part of a Cleaner Bengaluru
+
+    </h2>
+
+
+    <p>
+
+        Small reports can help identify local problems.
+        Start using Swachh Rashtra and contribute to
+        cleaner communities.
+
+    </p>
+
+
+    <a th:href="@{/register}"
+       class="btn-white">
+
+        Create Account
+
+    </a>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p class="mb-1">
+
+        🌿 Swachh Rashtra
+
+    </p>
+
+
+    <small>
+
+        Digital platform for citizen-driven waste management
+
+    </small>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+
+</script>
+
+
+<!-- AI Assistant -->
+
+<div th:replace="~{fragments/assistant :: assistant}"></div>
+
+
+</body>
+
+</html>

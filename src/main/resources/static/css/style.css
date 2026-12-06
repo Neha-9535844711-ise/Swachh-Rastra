@@ -1,0 +1,81 @@
+@charset "UTF-8";
+static/css/style.css                                                                                                                          :root {
+    --sr-green: #1b5e20;
+    --sr-green-light: #2e7d32;
+    --sr-amber: #f9a825;
+    --sr-red: #c62828;
+}
+
+body {
+    background-color: #f4f6f5;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.stat-card {
+    border-radius: 14px;
+    padding: 1.25rem;
+    color: #fff;
+}
+
+.stat-card.green { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+.stat-card.amber { background: linear-gradient(135deg, #f9a825, #f57f17); }
+.stat-card.red   { background: linear-gradient(135deg, #c62828, #8e0000); }
+.stat-card.blue  { background: linear-gradient(135deg, #1565c0, #0d47a1); }
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.badge-urgency-HIGH { background-color: var(--sr-red); }
+.badge-urgency-MEDIUM { background-color: var(--sr-amber); color: #212529; }
+.badge-urgency-LOW { background-color: #6c757d; }
+
+.badge-status-PENDING { background-color: var(--sr-red); }
+.badge-status-IN_PROGRESS { background-color: var(--sr-amber); color: #212529; }
+.badge-status-CLEARED { background-color: var(--sr-green-light); }
+
+.report-card img {
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+
+.vehicle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.vehicle-pill.SCHEDULED { background: #e0e0e0; color: #424242; }
+.vehicle-pill.EN_ROUTE { background: #fff3cd; color: #856404; }
+.vehicle-pill.ARRIVED { background: #d4edda; color: #155724; }
+.vehicle-pill.COMPLETED { background: #cfe2ff; color: #084298; }
+
+.locality-rank-CRITICAL { border-left: 5px solid var(--sr-red); }
+.locality-rank-HIGH { border-left: 5px solid #ef6c00; }
+.locality-rank-MODERATE { border-left: 5px solid var(--sr-amber); }
+.locality-rank-LOW { border-left: 5px solid var(--sr-green-light); }
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1b5e20, #43a047);
+}
+
+.auth-card {
+    max-width: 420px;
+    width: 100%;
+}
